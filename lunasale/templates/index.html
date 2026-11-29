@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Shop{% endblock %}
+{% block page %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">New season · Free delivery · Cash on delivery</p>
+    <h1>Everything you need,<br>delivered to your door.</h1>
+    <p class="hero-sub">Gadgets, fashion, home and more — at honest prices.</p>
+  </div>
+</section>
+
+<section class="toolbar">
+  <div class="chips" id="categoryChips"></div>
+  <select id="sortSelect" aria-label="Sort products">
+    <option value="newest">Newest</option>
+    <option value="price_asc">Price: low to high</option>
+    <option value="price_desc">Price: high to low</option>
+    <option value="name">Name A–Z</option>
+  </select>
+</section>
+
+<p class="result-info" id="resultInfo"></p>
+<div class="grid" id="productGrid"></div>
+<div class="pager" id="pager"></div>
+{% endblock %}

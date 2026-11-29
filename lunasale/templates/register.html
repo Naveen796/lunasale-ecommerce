@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block page %}register{% endblock %}
+{% block content %}
+<form class="card form auth" id="registerForm">
+  <h1>Create your account</h1>
+  <p class="muted">It takes less than a minute.</p>
+  <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label>Password<input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+  <button class="btn primary block" type="submit">Sign up</button>
+  <p class="form-error" id="authError"></p>
+  <p class="muted center">Already have an account? <a href="/login">Log in</a></p>
+</form>
+{% endblock %}

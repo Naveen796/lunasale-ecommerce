@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block page %}checkout{% endblock %}
+{% block content %}
+<h1 class="page-title">Checkout</h1>
+<div class="cart-layout">
+  <form class="card form" id="checkoutForm">
+    <h2>Delivery details</h2>
+    <label>Full name<input name="shipping_name" required maxlength="100"></label>
+    <label>Address<textarea name="shipping_address" rows="3" required maxlength="300"></textarea></label>
+    <label>Phone<input name="phone" type="tel" required maxlength="20" pattern="[0-9+ \-]{7,20}"></label>
+    <p class="note">Payment: Cash on delivery</p>
+    <button class="btn primary block" type="submit" disabled>Place order</button>
+    <p class="form-error" id="checkoutError"></p>
+  </form>
+  <aside class="card summary" id="checkoutSummary"></aside>
+</div>
+{% endblock %}
