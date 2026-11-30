@@ -1,6 +1,7 @@
+
 """Tiny database helper around PyMySQL.
 
-One connection per request, stored on Flask's `g`, closed automatically.
+One connection per request, stored on Flask's g, closed automatically.
 """
 import pymysql
 from flask import current_app, g
@@ -9,17 +10,25 @@ from flask import current_app, g
 def get_db():
     if "db" not in g:
         cfg = current_app.config
+
         g.db = pymysql.connect(
             host=cfg["MYSQL_HOST"],
             port=cfg["MYSQL_PORT"],
             user=cfg["MYSQL_USER"],
             password=cfg["MYSQL_PASSWORD"],
             database=cfg["MYSQL_DB"],
-            cursorclass=pymysql.cursors.DictCursor,  # rows come back as dicts
+
+            # Secure TLS connection for TiDB Cloud
+            ssl_ca="/etc/ssl/certs/ca-certificates.crt",
+            ssl_verify_cert=True,
+            ssl_verify_identity=True,
+
+            cursorclass=pymysql.cursors.DictCursor,
             autocommit=False,
             charset="utf8mb4",
-            init_command="SET time_zone = '+00:00'",  # store & read times in UTC
+            init_command="SET time_zone = '+00:00'",
         )
+
     return g.db
 
 
